@@ -82,3 +82,187 @@ Developed Python web scraping scripts to extract and organize gene search data f
 - **Languages:** Python 3, SQL
 - **Libraries & Modules:** `pathlib`, `pandas`, `BeautifulSoup`, `requests`, `gzip`
 - **Databases & Tools:** MySQL, VS Code, Git, GitHub
+# VCF Variant Analysis and Validation Using Python
+
+## Project Overview
+
+This project is developed using Python to read, analyze, and validate Variant Call Format (VCF) files.
+
+The program accepts a VCF filename through command-line arguments instead of directly assigning the filename inside the Python script.
+
+It extracts genetic variant information, gene annotations, and genotype information from multiple samples. It also checks missing values, performs basic genotype validation, generates CSV output files, and calculates program execution time.
+
+## Features
+
+- Accepts VCF files through command-line arguments.
+- Checks whether the input file exists.
+- Validates the `.vcf` file extension.
+- Detects empty input files.
+- Reads VCF metadata and column headers.
+- Extracts chromosome, position, reference allele, and alternate allele.
+- Extracts gene symbols and gene IDs.
+- Analyzes gene annotations, consequences, impacts, and transcripts.
+- Extracts sample genotype information:
+  - GT (Genotype)
+  - AD (Allelic Depth)
+  - DP (Read Depth)
+  - GQ (Genotype Quality)
+  - PL (Phred-scaled Likelihood)
+- Identifies missing values and missing genotypes.
+- Performs basic genotype allele validation.
+- Generates separate CSV output files.
+- Measures program execution time.
+- Handles common file-related errors.
+
+## Technologies Used
+
+- Python
+- CSV Module
+- OS Module
+- SYS Module
+- TIME Module
+
+## Project Structure
+
+```text
+VCF-Variant-Analysis/
+│
+├── vcf_analysis.py
+├── WGNNFI_annotated.vcf
+├── variant_alleles.csv
+├── gene_annotations.csv
+├── sample_genotypes.csv
+└── README.md
+```
+
+*Note: The VCF input file is an example. Add large or sensitive datasets separately rather than committing them unnecessarily.*
+
+## Requirements
+
+- Python 3.x
+- No external Python packages are required.
+
+The project uses Python built-in modules.
+
+## How to Run the Project
+
+### Step 1: Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### Step 2: Open the Project Folder
+
+```bash
+cd VCF-Variant-Analysis
+```
+
+### Step 3: Run the Python Script
+
+Pass the VCF filename as a command-line argument.
+
+```bash
+python vcf_analysis.py WGNNFI_annotated.vcf
+```
+
+You can also provide another VCF file:
+
+```bash
+python vcf_analysis.py sample2.vcf
+```
+
+## Input Validation and Test Cases
+
+The program supports the following basic input test cases:
+
+| Test Case | Input | Expected Result |
+|---|---|---|
+| Valid VCF file | `WGNNFI_annotated.vcf` | Performs VCF analysis |
+| No filename | No argument | Displays filename error |
+| Wrong extension | `sample.txt` | Displays extension error |
+| File not found | `missing.vcf` | Displays file-not-found error |
+| Empty file | `empty.vcf` | Displays empty-file error |
+| Invalid VCF content | `invalid.vcf` | Checks required VCF headers |
+| Missing genotype | Missing GT value | Counts missing genotypes |
+| Invalid genotype allele | Invalid allele value | Counts invalid genotype alleles |
+
+## Output Files
+
+After successful processing, the program generates three CSV files.
+
+### 1. variant_alleles.csv
+
+Contains:
+- Chromosome
+- Position
+- Reference Allele
+- Alternate Allele
+
+### 2. gene_annotations.csv
+
+Contains:
+- Chromosome
+- Position
+- Gene Symbol
+- Gene ID
+- Consequence
+- Impact
+- Transcript
+
+### 3. sample_genotypes.csv
+
+Contains:
+- Chromosome
+- Position
+- Sample
+- GT
+- AD
+- DP
+- GQ
+- PL
+
+## Analysis Summary
+
+The program displays a summary report containing:
+
+- Total unique gene symbols
+- Total unique gene IDs
+- Total variant records
+- Total number of samples
+- Total missing values
+- Missing genotypes
+- Invalid genotype alleles
+- Execution time in seconds
+
+## Execution Time
+
+The Python `time` module is used to calculate the execution time.
+
+The program uses `time.perf_counter()` to record the start and end times and calculate the total processing time.
+
+Execution time depends on the input file size and system performance.
+
+## Error Handling
+
+The program handles common input and file errors, including:
+
+- Missing filename arguments
+- Unsupported file extensions
+- Non-existing files
+- Empty files
+- Permission errors
+- Unsupported text encoding
+- Missing or invalid VCF headers
+
+## Future Improvements
+
+- Support additional VCF validation rules.
+- Process large VCF files more efficiently.
+- Add database integration to store variant information.
+- Generate detailed genotype and variant summary reports.
+- Add visualization of gene and variant distributions.
+
+## Author
+
+Developed as a Python-based bioinformatics project focused on VCF file processing, genetic variant analysis, gene annotation extraction, genotype validation, and data export.

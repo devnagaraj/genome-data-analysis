@@ -266,3 +266,41 @@ The program handles common input and file errors, including:
 ## Author
 
 Developed as a Python-based bioinformatics project focused on VCF file processing, genetic variant analysis, gene annotation extraction, genotype validation, and data export.
+# Genetic Variant Classification
+
+Classifies genetic variants by clinical significance, functional impact and population allele frequency (MAF), stores the scores in MySQL and shows them in a Flask web app.
+
+## Features
+- Scoring with pandas
+- MySQL storage
+- Search, filters, sorting and pagination
+
+## Run
+1. Start MySQL (XAMPP).
+2. `python -m pip install -r requirements.txt`
+3. `python variantfiles.py`
+4. `python app.py`
+5. Open http://127.0.0.1:5000
+
+The dataset used is synthetic.
+# Flask MySQL Book Scraper
+ 
+Scrapes book titles, prices and stock status from https://books.toscrape.com/, stores them in MySQL and shows them on a web page built with Flask.
+ 
+## Features
+- Web scraping with requests and BeautifulSoup
+- MySQL database
+- Add, view, edit and delete books (GET, POST, PUT, DELETE)
+ 
+## Setup (Windows PowerShell)
+1. Run `database.sql` in MySQL Workbench.
+2. In the project folder:
+ 
+```powershell
+python -m venv venv
+venv\Scripts\python -m pip install -r requirements.txt
+$env:MYSQL_PASSWORD = Read-Host "MySQL password"
+venv\Scripts\python app.py
+```
+ 
+3. Open http://127.0.0.1:5000
